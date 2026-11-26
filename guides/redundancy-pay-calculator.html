@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redundancy pay calculator (UK): estimate your statutory pay and tax-free amount – Beyond Redundancy</title>
+<meta name="description" content="Free UK redundancy pay estimator. Enter your age, years of service and weekly pay to see your statutory redundancy pay step by step, compare it with your offer, and see how much is under the £30,000 tax-free limit.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://beyondredundancy.github.io/guides/redundancy-pay-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beyond Redundancy">
+<meta property="og:title" content="Redundancy pay calculator (UK): estimate your statutory pay and tax-free amount – Beyond Redundancy">
+<meta property="og:description" content="Free UK redundancy pay estimator. Enter your age, years of service and weekly pay to see your statutory redundancy pay step by step, compare it with your offer, and see how much is under the £30,000 tax-free limit.">
+<meta property="og:url" content="https://beyondredundancy.github.io/guides/redundancy-pay-calculator.html">
+<meta property="og:image" content="https://beyondredundancy.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beyond Redundancy: plain-English UK guides to money after redundancy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://beyondredundancy.github.io/og-image.png">
+<style>
+.calc fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1.5rem;padding:1rem 1.25rem}
+.calc legend{font-weight:700;padding:0 .4rem}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.7rem 0}
+.crow label{flex:1}
+.crow input{width:9rem;font:inherit;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right}
+.crow input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chint{color:var(--muted);font-size:.95rem;margin:.1rem 0 0}
+.cresult{border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;padding:1.1rem 1.4rem;margin:0 0 2rem}
+.cresult p{margin:.45rem 0}
+.cbig{font-size:1.6rem;font-weight:700}
+details.steps{margin:0 0 2rem}
+details.steps summary{cursor:pointer;font-weight:700;margin-bottom:.6rem}
+@media (max-width:30rem){.crow{flex-direction:column;align-items:stretch;gap:.25rem}.crow input{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../logo-horizontal-dark.svg"><img src="../logo-horizontal.svg" alt="Beyond Redundancy" width="445" height="50"></picture></a>
+    <nav><a href="../index.html#start">Start here</a> &nbsp; <a href="../index.html#guides">Guides</a> &nbsp; <a href="../index.html#about">About</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap guide">
+    <p class="back"><a href="../index.html#guides">&larr; All guides</a></p>
+    <h1>Redundancy pay estimator</h1>
+    <p class="meta">Last checked: 26 November 2026 &middot; Uses the weekly pay cap for redundancies from 6 April 2026 &middot; Great Britain</p>
+
+    <div class="answer">
+      <p><strong>How it works</strong></p>
+      <p>Enter your age, your years of service and your weekly pay. The estimator shows your statutory redundancy pay, the legal minimum, and how it is worked out year by year. You can also enter what you have been offered to compare it and to see how much falls under the £30,000 tax-free limit. Everything is worked out in your browser. Nothing you type is saved or sent anywhere.</p>
+    </div>
+
+    <noscript><p>This estimator needs JavaScript switched on to work.</p></noscript>
+
+    <div class="calc" id="calc">
+      <fieldset>
+        <legend>About you</legend>
+        <div class="crow"><label for="age">Your age on your last day of work (whole years)</label><input id="age" type="number" inputmode="numeric" min="16" max="100" step="1" placeholder="e.g. 45"></div>
+        <div class="crow"><label for="years">Complete years of service with this employer</label><input id="years" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="e.g. 12"></div>
+        <p class="chint">Count only whole years. Statutory redundancy pay normally needs at least 2 years.</p>
+        <div class="crow"><label for="weekly">Your gross weekly pay (£)</label><input id="weekly" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 650"></div>
+        <p class="chint">Your average pay per week before tax over the 12 weeks before you were given notice, including regular overtime and contractual bonuses or commission.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Optional: your offer</legend>
+        <div class="crow"><label for="offer">Redundancy payment you have been offered (£)</label><input id="offer" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 15000"></div>
+        <p class="chint">Include statutory and any enhanced redundancy pay only. Leave out notice pay, holiday pay, bonuses and anything else in your final payment.</p>
+      </fieldset>
+    </div>
+
+    <div class="cresult" aria-live="polite" id="result"></div>
+
+    <details class="steps" id="stepsbox" hidden>
+      <summary>Show the year-by-year workings</summary>
+      <div class="scroll"><table id="steps"></table></div>
+    </details>
+
+    <h2>How the estimate is worked out</h2>
+    <ul>
+      <li>For each full year of service you get half a week’s pay if you were under 22 at the start of that year, one week’s pay if you were 22 to 40, and one and a half weeks’ pay if you were 41 or over.</li>
+      <li>Years are counted back from your last day, and only the most recent 20 years count.</li>
+      <li>Your weekly pay is capped at £751, so the most you can get is £22,530 (30 weeks at the cap).</li>
+      <li>Up to £30,000 of redundancy pay is usually tax-free. Anything above that is normally taxed as income, and this estimator doesn’t work out that tax.</li>
+    </ul>
+    <p>This is an estimate. Your exact figure depends on dates, such as when you were given notice, so check it with the <a href="https://www.gov.uk/calculate-your-redundancy-pay">GOV.UK redundancy pay calculator</a>, which is the official tool. Our guide to <a href="redundancy-pay.html">how redundancy pay is calculated and taxed</a> explains the rules in more detail. If your employer’s figure is lower than the statutory amount, ask them to explain how they worked it out.</p>
+
+    <aside class="next"><p><strong>Next step:</strong> <a href="redundancy-offer.html">What to check in your redundancy offer before you sign</a></p></aside>
+
+    <h2 id="sources">Sources</h2>
+    <p class="sources">Rules and figures checked on 26 November 2026. The weekly pay cap of £751 and maximum of £22,530 come from Acas, and the age bands, the 20-year limit and the £30,000 tax-free limit come from GOV.UK.</p>
+    <ul class="sources">
+      <li><a href="https://www.gov.uk/calculate-your-redundancy-pay">GOV.UK: Calculate your redundancy pay</a></li>
+      <li><a href="https://www.gov.uk/redundant-your-rights/redundancy-pay">GOV.UK: Redundancy – your rights</a></li>
+      <li><a href="https://www.acas.org.uk/your-rights-during-redundancy/redundancy-pay">Acas: Redundancy pay</a></li>
+      <li><a href="https://www.gov.uk/termination-payments-and-tax-when-you-leave-a-job/what-you-pay-tax-and-national-insurance-on">GOV.UK: Tax on termination payments</a></li>
+    </ul>
+
+    <aside class="note">
+      <p><strong>Information, not advice.</strong> This estimator is a simple tool. It doesn’t account for contract terms, enhanced pay, unusual dates or your personal tax position. For your own situation, speak to Acas, Citizens Advice or a union.</p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../glossary.html">Glossary</a></p>
+    <p>Official sources: <a href="https://www.gov.uk">GOV.UK</a> and <a href="https://www.moneyhelper.org.uk">MoneyHelper</a>.</p>
+    <p>Beyond Redundancy is an independent site and is not affiliated with any bank or government body.</p>
+  </div>
+</footer>
+
+<script>
+/*CALC-START*/
+var CAP = 751, MAX_YEARS = 20, TAX_FREE = 30000;
+function statutoryPay(age, years, weekly) {
+  var n = Math.min(years, MAX_YEARS), rows = [], weeks = 0;
+  for (var i = 1; i <= n; i++) {
+    var startAge = age - i;
+    var rate = startAge >= 41 ? 1.5 : (startAge >= 22 ? 1 : 0.5);
+    rows.push({ year: i, age: startAge, rate: rate });
+    weeks += rate;
+  }
+  var capped = Math.min(weekly, CAP);
+  return { eligible: years >= 2, counted: n, weeks: weeks, wasCapped: weekly > CAP, cappedWeekly: capped, total: weeks * capped, rows: rows };
+}
+/*CALC-END*/
+(function () {
+  var fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  var wk = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : null; }
+  function run() {
+    var age = num("age"), years = num("years"), weekly = num("weekly"), offer = num("offer");
+    var out = document.getElementById("result"), box = document.getElementById("stepsbox"), tbl = document.getElementById("steps");
+    box.hidden = true;
+    if (age === null || years === null || weekly === null || weekly === 0) {
+      out.innerHTML = "<p>Enter your age, years of service and weekly pay to see your estimate.</p>";
+      return;
+    }
+    age = Math.floor(age); years = Math.floor(years);
+    if (age < 16 || age > 100) { out.innerHTML = "<p>Please check your age.</p>"; return; }
+    if (years > age - 14) { out.innerHTML = "<p>Your years of service look too high for your age. Please check your figures.</p>"; return; }
+    var r = statutoryPay(age, years, weekly), html = "";
+    if (!r.eligible) {
+      html += "<p class=\"cbig\">Estimated statutory redundancy pay: " + fmt.format(0) + "</p>";
+      html += "<p>Statutory redundancy pay normally needs at least 2 years’ service. Your contract or your employer’s policy may still give you something, so check your offer.</p>";
+    } else {
+      html += "<p class=\"cbig\">Estimated statutory redundancy pay: " + fmt.format(r.total) + "</p>";
+      html += "<p>That is " + wk.format(r.weeks) + " weeks’ pay at " + fmt.format(r.cappedWeekly) + " a week.";
+      if (r.wasCapped) html += " Your weekly pay is above the " + fmt.format(CAP) + " cap, so the cap is used.";
+      if (years > MAX_YEARS) html += " Only your most recent " + MAX_YEARS + " years count.";
+      html += "</p>";
+      var rowsHtml = "<tr><th>Year (most recent first)</th><th>Your age at the start of that year</th><th>Weeks’ pay</th></tr>";
+      r.rows.forEach(function (x) { rowsHtml += "<tr><td>" + x.year + "</td><td>" + x.age + "</td><td>" + x.rate + "</td></tr>"; });
+      rowsHtml += "<tr><td colspan=\"2\"><strong>Total weeks</strong></td><td><strong>" + wk.format(r.weeks) + "</strong></td></tr>";
+      tbl.innerHTML = rowsHtml; box.hidden = false;
+    }
+    if (offer !== null && offer > 0) {
+      var free = Math.min(offer, TAX_FREE), over = Math.max(0, offer - TAX_FREE);
+      html += "<p>Of your " + fmt.format(offer) + " offer, up to " + fmt.format(free) + " is usually tax-free.";
+      html += over > 0 ? " The other " + fmt.format(over) + " would normally be taxed as income, depending on your other income." : " None of it is above the £30,000 limit.";
+      html += "</p>";
+      if (r.eligible) {
+        var diff = offer - r.total;
+        if (diff >= 0.5) html += "<p>Your offer is " + fmt.format(diff) + " more than the statutory estimate.</p>";
+        else if (diff <= -0.5) html += "<p>Your offer is " + fmt.format(-diff) + " less than the statutory estimate. Your employer cannot pay you less than the statutory amount if you are entitled to it, so ask them to explain how they worked it out.</p>";
+        else html += "<p>Your offer matches the statutory estimate.</p>";
+      }
+    }
+    out.innerHTML = html;
+  }
+  document.getElementById("calc").addEventListener("input", run);
+  run();
+})();
+</script>
+</body>
+</html>
